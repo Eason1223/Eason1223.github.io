@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/ef.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
-  <script src="sculpture.js" defer></script>
+  <script src="snowboard.js" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,13 +41,20 @@
           <span class="dot"></span>Vancouver, BC <time id="clock" aria-label="Local time in Vancouver"></time>
         </div>
         <h1 id="name">Eason Feng</h1>
-        <p>Software developer building web apps, mobile tools, and connected devices.</p>
+        <p>Software developer and snowboarder.<br>I build apps and connected devices.</p>
         <div class="profiles">
           <a href="https://github.com/Eason1223"><svg aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a>
           <a href="https://www.linkedin.com/in/eason-feng-343140200/"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg>LinkedIn</a>
         </div>
       </div>
-      <canvas width="1040" height="800" id="sculpture" aria-hidden="true"></canvas>
+      <button class="snowboard" type="button" aria-label="Flip board" aria-pressed="false"
+              title="Flip the snowboard">
+        <img src="assets/img/snowboard/front.webp" alt="Eason’s custom snowboard with a mountain print and black bindings" width="1040" height="800">
+        <span class="flip-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 16c-3-1-5-2.5-5-4.5C2 8.4 6.5 6 12 6s10 2.4 10 5.5S17.5 17 12 17m3-3.5L11.5 17l3.5 3.5"/></svg>
+          Flip board
+        </span>
+      </button>
     </section>
 
     <section id="portfolio" aria-labelledby="work-title">
