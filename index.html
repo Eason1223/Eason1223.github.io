@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/ef.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
-  <script src="snowboard.js" defer></script>
+  <script src="runner.js" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,20 +41,21 @@
           <span class="dot"></span>Vancouver, BC <time id="clock" aria-label="Local time in Vancouver"></time>
         </div>
         <h1 id="name">Eason Feng</h1>
-        <p>Software developer and snowboarder.<br>I build apps and connected devices.</p>
+        <p>Software developer, part-time traveler.<br>I build apps and connected devices.</p>
         <div class="profiles">
           <a href="https://github.com/Eason1223"><svg aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a>
           <a href="https://www.linkedin.com/in/eason-feng-343140200/"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg>LinkedIn</a>
         </div>
       </div>
-      <button class="snowboard" type="button" aria-label="Flip board" aria-pressed="false"
-              title="Flip the snowboard">
-        <img src="assets/img/snowboard/front.webp" alt="Eason’s custom snowboard with a mountain print and black bindings" width="1040" height="800">
-        <span class="flip-hint" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M7 16c-3-1-5-2.5-5-4.5C2 8.4 6.5 6 12 6s10 2.4 10 5.5S17.5 17 12 17m3-3.5L11.5 17l3.5 3.5"/></svg>
-          Flip board
-        </span>
-      </button>
+      <div class="run-scene">
+        <canvas width="1280" height="960" role="img" aria-label="A runner in an orange T-shirt passes snowy mountains and palm trees."></canvas>
+        <button type="button" aria-label="Pause animation" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="pause" d="M8 5v14M16 5v14"/>
+            <path class="play" d="M7 4v16l12-8z"/>
+          </svg>
+        </button>
+      </div>
     </section>
 
     <section id="portfolio" aria-labelledby="work-title">
