@@ -1,257 +1,272 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>I AM EASON FENG</title>
-  <meta content="Eason Feng's Portfolio" name="description">
-  <meta content="Eason Feng, Eason's Portfolio" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Poppins:300,300i,400,400i,500,500i,600,600i,700,700i|Playfair+Display:400,400i,500,500i,600,600i,700,700i,900,900i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf8">
+  <meta name="description" content="Eason Feng is a software developer in Vancouver. Explore his work in web and mobile development, computer vision and embedded systems.">
+  <title>Eason Feng — Software Developer</title>
+  <link rel="icon" href="assets/ef.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <script src="sculpture.js" defer></script>
 </head>
+<body id="home">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.11-.76.41-1.27.74-1.57-2.58-.29-5.29-1.28-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.08 11.08 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.47-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3.12 7.18a1.94 1.94 0 1 0 0-3.88 1.94 1.94 0 0 0 0 3.88ZM4.45 19.7h3.34V9.32H4.45Zm5.36 0h3.34v-5.16c0-1.36.26-2.68 1.98-2.68 1.69 0 1.72 1.58 1.72 2.76v5.08h3.34v-5.75c0-2.82-.6-4.98-3.9-4.98-1.59 0-2.65.87-3.08 1.69h-.05V9.32H9.81Z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a href="#home" aria-label="Eason Feng home"><img class="mark" src="assets/ef.svg" width="48" height="30" alt=""></a>
+    <nav aria-label="Main navigation">
+      <a href="#portfolio">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a class="contact" href="mailto:EasonFeng@proton.me" aria-label="Get in touch by email">Get in touch <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </nav>
+  </header>
 
-<body>
+  <main class="wrap" id="main">
+    <section class="intro" aria-labelledby="name">
+      <div>
+        <div class="location">
+          <span class="dot"></span>Vancouver, BC <time id="clock" aria-label="Local time in Vancouver"></time>
+        </div>
+        <h1 id="name">Eason Feng</h1>
+        <p>Software developer building web apps, mobile tools, and connected devices.</p>
+        <div class="profiles">
+          <a href="https://github.com/Eason1223"><svg aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/eason-feng-343140200/"><svg aria-hidden="true"><use href="#icon-linkedin"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <canvas width="1040" height="800" id="sculpture" aria-hidden="true"></canvas>
+    </section>
 
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top ">
-    <div class="container d-flex align-items-center justify-content-between">
-
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
-          <li><a class="nav-link  scrollto" href="#portfolio">Portfolio</a></li>
-          <li><a class="nav-link  scrollto" href="#journal">Blog</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
+    <section id="portfolio" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Selected work</h2>
+        <button type="button" class="index-toggle" hidden aria-controls="projects">
+          <span>All projects</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+      <div class="projects" id="projects">
+        <details class="feature">
+          <summary>
+            <img src="assets/img/yingxiong.webp" width="1440" height="960" alt="">
+            <span class="project-name">YingXiong Diving</span>
+            <span class="discipline">Bilingual website</span>
+            <span class="year">2026</span>
+          </summary>
+          <div class="story">
+            <p>I built the English and Chinese website for a diving equipment and training company in Zhaoqing. A coach can switch languages halfway through an enquiry and keep the equipment they selected.</p>
+            <p>I designed the database to save each enquiry and queue its email in one transaction. If delivery fails, the system retries automatically. I also set up delivery alerts and tested restoring enquiries from backups.</p>
+            <p class="tools">Next.js, TypeScript, PostgreSQL, Vercel, Cloudflare</p>
+            <a href="https://www.yingxiongsport.com/">Visit website ↗</a>
+          </div>
+        </details>
+        <details class="feature">
+          <summary>
+            <img src="assets/img/omelette.webp" width="1440" height="960" alt="">
+            <span class="project-name">The Omelette Gallery</span>
+            <span class="discipline">WeChat Mini Program</span>
+            <span class="year">2026</span>
+          </summary>
+          <div class="story">
+            <p>I built a 15-page WeChat Mini Program for a Vancouver photography studio. Clients can explore albums and compare packages, while staff publish shoots and manage access from the same app.</p>
+            <p>When uploads from overseas kept timing out, I changed how photos reached storage. Now a batch of up to nine photos keeps its original order and only failed files need another try. I also expanded the automated test suite from 213 to 271 cases.</p>
+            <p class="tools">JavaScript, Node.js, WeChat, Tencent CloudBase, COS</p>
+          </div>
+        </details>
+        <details class="feature">
+          <summary>
+            <img src="assets/img/vesp.webp" width="1440" height="960" alt="" loading="lazy">
+            <span class="project-name">VESP Vision</span>
+            <span class="discipline">Computer vision &amp; robotics</span>
+            <span class="year">2026</span>
+          </summary>
+          <div class="story">
+            <p>For our UBC capstone, my team built a camera that follows a basketball across the court. I wrote the iOS app and connected its live video feed to a YOLO model running on the iPhone’s GPU.</p>
+            <p>Each detection gives the ball’s position in the frame. Our system turns those coordinates into pan and tilt commands and sends them over Bluetooth to a motorized camera mount.</p>
+            <p class="tools">iOS, YOLO, Core ML, Bluetooth Low Energy</p>
+          </div>
+        </details>
+        <details class="feature">
+          <summary>
+            <img src="assets/img/divebuddy.webp" width="1440" height="960" alt="" loading="lazy">
+            <span class="project-name">DiveBuddy</span>
+            <span class="discipline">Android app &amp; cloud services</span>
+            <span class="year">2025</span>
+          </summary>
+          <div class="story">
+            <p>I built an Android app where scuba divers can find local events, register, and meet a dive partner. Organizers get a separate workflow to manage their events.</p>
+            <p>I built the APIs for profiles, registration, messaging, and matching. The matching service compares experience, age, and location. I packaged the backend in Docker and deployed it to AWS EC2.</p>
+            <p class="tools">Kotlin, TypeScript, Node.js, Express, MongoDB, Docker, AWS</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="project-name">Word error rate calculator</span>
+            <span class="discipline">Speech evaluation tool</span>
+            <span class="year">2026</span>
+          </summary>
+          <div class="story">
+            <p>I built a browser tool to compare a transcript with a reference sentence. It uses dynamic programming to align the words, then shows where a word was added, dropped, or replaced. You can pause the comparison to inspect each step.</p>
+            <p class="tools">React, TypeScript, Vite</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="project-name">Force-sensing servo</span>
+            <span class="discipline">Embedded systems</span>
+            <span class="year">2026</span>
+          </summary>
+          <div class="story">
+            <p>I wired a force sensor to an Arduino UNO R4 and mapped its output to the command voltage for a servo drive. I logged the input voltage, calculated force, and motor command together to compare the response as I changed the load.</p>
+            <p class="tools">Arduino UNO R4, analog sensors, servo control</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="project-name">Relational database app</span>
+            <span class="discipline">Mobile &amp; backend</span>
+            <span class="year">2025</span>
+          </summary>
+          <div class="story">
+            <p>I designed a relational schema, normalized it to third normal form, and connected it to a React Native app through a REST API. I wrote the queries behind filtered views, including joins and aggregations across tables.</p>
+            <p class="tools">SQL, React Native, REST</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="project-name">FinDine</span>
+            <span class="discipline">Restaurant discovery</span>
+            <span class="year">2023</span>
+          </summary>
+          <div class="story">
+            <p>I built a React interface that recommends nearby restaurants. A Python API on AWS Lambda searches Google Maps, and the results update as the user changes their search.</p>
+            <p class="tools">React, JavaScript, Python, AWS Lambda, Google Maps</p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="project-name">Live Chat</span>
+            <span class="discipline">Real-time web app</span>
+            <span class="year">2022</span>
+          </summary>
+          <div class="story">
+            <p>I built a chat server that checks sessions before opening a WebSocket connection. It saves messages in blocks of ten, so users can load older conversations by room and timestamp.</p>
+            <p class="tools">Node.js, Express, MongoDB, WebSockets</p>
+            <a href="https://github.com/Eason1223/LiveChat-project">View on GitHub ↗</a>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="project-name">Remote-controlled car</span>
+            <span class="discipline">Robotics &amp; web</span>
+            <span class="year">2022</span>
+          </summary>
+          <div class="story">
+            <p>I built a browser interface for steering a Raspberry Pi car with the keyboard. Ultrasonic sensors report distances in four directions. When the car gets too close to an obstacle, it takes a photo, sends it to the driver, and steers away.</p>
+            <p class="tools">Python, JavaScript, Raspberry Pi, Node.js</p>
+            <a href="https://github.com/Eason1223/Remote-Controlled-Car">View on GitHub ↗</a>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="project-name">Routing simulator</span>
+            <span class="discipline">Computer networks</span>
+            <span class="year">2024</span>
+          </summary>
+          <div class="story">
+            <p>I simulated distance-vector and link-state routing to explore how routers choose paths through a network using different kinds of information.</p>
+            <a href="https://github.com/Eason1223/Routing-Protocols">View on GitHub ↗</a>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="project-name">New Home Club</span>
+            <span class="discipline">Community website</span>
+            <span class="year">Archive</span>
+          </summary>
+          <div class="story">
+            <p>I made a welcome page for a club at Churchill, with a direct sign-up link for students who wanted to join.</p>
+            <a href="assets/img/portfolio/portfolio-3.jpg">View original design ↗</a>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="experience" class="split" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <div class="roles">
+        <details>
+          <summary><span>Guangdong Yingxiong Sports</span><span class="year">2026 — Now</span><span class="role">Business Development Manager</span></summary>
+          <p>I turn requests from diving facilities into equipment specifications and quotations, then coordinate delivery with manufacturers. I also built and launched the company’s bilingual website.</p>
+        </details>
+        <details>
+          <summary><span>The Omelette Production</span><span class="year">2026</span><span class="role">Freelance Full Stack Developer</span></summary>
+          <p>I built the studio’s client gallery and publishing tools for WeChat. I split the admin dashboard into six modules and added server-side permission checks across 27 API actions.</p>
+        </details>
+        <details>
+          <summary><span>Independent tutor</span><span class="year">2026 — Now</span><span class="role">Math, physics &amp; programming</span></summary>
+          <p>I write bilingual practice problems and worked examples around the mistakes I see in students’ assignments.</p>
+        </details>
+        <details>
+          <summary><span>NTT Network Innovation Laboratories</span><span class="year">2024 — 2025</span><span class="role">Wireless Communications Research Intern</span></summary>
+          <p>In Yokosuka, Japan, I automated MATLAB simulations of circular Airy beams for sub-terahertz wireless links. I helped test 3D-printed lenses to see how closely their beam patterns matched our predictions.</p>
+        </details>
+        <details>
+          <summary><span>Copperleaf Technologies</span><span class="year">2023</span><span class="role">DevOps Engineer Co-op</span></summary>
+          <p>I built Angular tools to manage release files in Amazon S3, added package version lookup, and automated release change lists with the Azure DevOps API.</p>
+        </details>
+        <details>
+          <summary><span>Simon Fraser University</span><span class="year">2022</span><span class="role">Data Quality Assurance</span></summary>
+          <p>I worked with clinical experts to review medical images and correct anatomical labels before the images were used to train machine learning models.</p>
+        </details>
+      </div>
+    </section>
+    <section class="split education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education &amp; honors</h2>
+      <div>
+        <div class="school">University of British Columbia <span class="year">May 2026</span></div>
+        <p class="role">Bachelor of Applied Science in Computer Engineering</p>
+        <p class="award"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="6.5"/><path d="m7.5 13-1 9 5.5-3 5.5 3-1-9"/></svg>Dean’s List Academic Achievement Award</p>
+      </div>
+    </section>
+    <section id="about" class="split" aria-labelledby="about-heading">
+      <h2 id="about-heading">About me</h2>
+      <div>
+        <p>I’m Eason, a software developer based in Vancouver. At UBC I built a remote-controlled car with a cardboard chassis and a Raspberry Pi. A few years later, I worked on a camera that could follow a basketball across a court.</p>
+        <p>I still like projects that start with a physical problem. Lately, that’s meant helping a photography studio publish albums from overseas and working with diving facilities on their equipment.</p>
+        <p>Off the clock, I’m usually snowboarding, traveling, or looking for a good bowl of ramen.</p>
+      </div>
+      <div class="snapshots" id="journal">
+        <img src="assets/img/square.jpg" alt="Eason sipping from a yellow mug by the window" loading="lazy" width="1035" height="1035">
+        <img src="assets/img/blog-post-1.jpg" alt="Snowboarding on a misty mountain" loading="lazy" width="1200" height="1600">
+        <img src="assets/img/blog-post-2.jpg" alt="Palm trees in silhouette at sunset" loading="lazy" width="1200" height="1600">
+        <img src="assets/img/blog-post-3.jpg" alt="Ramen with soft-boiled eggs" loading="lazy" width="1200" height="1600">
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="email" href="mailto:EasonFeng@proton.me">EasonFeng@proton.me <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <div class="footer-links">
+      <a href="https://github.com/Eason1223">GitHub</a>
+      <a href="https://www.linkedin.com/in/eason-feng-343140200/">LinkedIn</a>
+      <a href="https://www.instagram.com/easonf22/">Instagram</a>
+      <a href="#home">Back to top ↑</a>
     </div>
-  </header><!-- End Header -->
-
-  <!-- ======= Hero Section ======= -->
-  <div id="hero" class="home">
-
-    <div class="container">
-      <div class="hero-content">
-        <h1>I'm <span class="typed" data-typed-items="Eason Feng, Developer, Tech-Enthusiast, Part Time Traveler"></span></h1>
-        <p>Developer, Tech-Enthusiast, Part-Time Traveler</p>
-
-        <ul class="list-unstyled list-social">
-          <li><a href="https://github.com/Eason1223"><i class="bi bi-github"></i></a></li>
-          <li><a href="https://www.instagram.com/easonf22/"><i class="bi bi-instagram"></i></a></li>
-          <li><a href="https://www.linkedin.com/in/eason-feng-343140200/"><i class="bi bi-linkedin"></i></a></li>
-          
-        </ul>
-      </div>
-       
-    </div>
-    
-  </div><!-- End Hero -->
-
-  <main id="main">
-
-    <!-- ======= Portfolio Section ======= -->
-    <div id="portfolio" class="paddsection">
-
-      <div class="container">
-        <div class="section-title text-center">
-          <h2>My Portfolio</h2>
-        </div>
-      </div>
-
-      <div class="container">
-
-        <!-- <div class="row">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-              <li data-filter=".filter-app">App</li>
-              <li data-filter=".filter-card">Card</li>
-              <li data-filter=".filter-web">Web</li>
-            </ul>
-          </div>
-        </div> -->
-
-        <div class="row portfolio-container">
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <img src="assets/img/portfolio/portfolio-1.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>LiveChat App</h4>
-              <p>App</p>
-              <a href="assets/img/portfolio/portfolio-1.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="App 1"><i class="bx bx-plus"></i></a>
-              <a href="https://github.com/Eason1223/LiveChat-project" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Iot Controll Car</h4>
-              <p>Web</p>
-              <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Web 3"><i class="bx bx-plus"></i></a>
-              <a href="http://cpen291iotproject.s3-website.ca-central-1.amazonaws.com/" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <img src="assets/img/portfolio/portfolio-3.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Club Website</h4>
-              <p>Web</p>
-              <a href="assets/img/portfolio/portfolio-3.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="App 2"><i class="bx bx-plus"></i></a>
-              <a href="http://www.new-homeclub.com.s3-website.ca-central-1.amazonaws.com/" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <img src="assets/img/portfolio/portfolio-4.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>CPEN 2024</h4>
-              <p>Notes</p>
-              <a href="assets/img/portfolio/portfolio-4.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Card 2"><i class="bx bx-plus"></i></a>
-              <a href="https://phantom-amphibian-ea6.notion.site/CPEN-Year3-5c3a27c12a6541ca8115f04766397fea" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <!-- <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <img src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Web 2</h4>
-              <p>Web</p>
-              <a href="assets/img/portfolio/portfolio-5.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Web 2"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <img src="assets/img/portfolio/portfolio-6.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>App 3</h4>
-              <p>App</p>
-              <a href="assets/img/portfolio/portfolio-6.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="App 3"><i class="bx bx-plus"></i></a>
-              <a href="portfolio-details.html" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div> -->
-
-        </div>
-
-      </div>
-
-    </div><!-- End Portfolio Section -->
-
-    <!-- ======= Journal Section ======= -->
-    <div id="journal" class="text-left paddsection">
-
-      <div class="container">
-        <div class="section-title text-center">
-          <h2>blog</h2>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="journal-block">
-          <div class="row">
-
-            <div class="col-lg-4 col-md-6">
-              <div class="journal-info">
-
-                <a href=""><img src="assets/img/blog-post-1.jpg" class="img-responsive" alt="img"></a>
-
-                <div class="journal-txt">
-
-                  <h4><a href="">SNOW</a></h4>
-
-                </div>
-
-              </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-              <div class="journal-info">
-
-                <a href=""><img src="assets/img/blog-post-2.jpg" class="img-responsive" alt="img"></a>
-
-                <div class="journal-txt">
-
-                  <h4><a href="">TRIP</a></h4>
-                  <!-- <p class="separator">To an English person, it will seem like simplified English
-                  </p> -->
-
-                </div>
-
-              </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-              <div class="journal-info">
-
-                <a href=""><img src="assets/img/blog-post-3.jpg" class="img-responsive" alt="img"></a>
-
-                <div class="journal-txt">
-
-                  <h4><a href="">FOOD</a></h4>
-
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-    </div><!-- End Journal Section -->
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <div id="footer" class="text-center">
-    <div class="container">
-      <div class="socials-media text-center">
-
-        <ul class="list-unstyled">
-          <li><a href="https://github.com/Eason1223"><i class="bi bi-github"></i></a></li>
-          <li><a href="https://www.instagram.com/easonf22/"><i class="bi bi-instagram"></i></a></li>
-          <li><a href="https://www.linkedin.com/in/eason-feng-343140200/"><i class="bi bi-linkedin"></i></a></li>
-        </ul>
-
-      </div>
-
-    </div>
-  </div><!-- End Footer -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+  </footer>
+  <dialog id="project" aria-labelledby="project-title">
+    <button class="close" aria-label="Close project" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="project-content"></div>
+  </dialog>
 </body>
-
 </html>
