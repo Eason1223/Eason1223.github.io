@@ -43,6 +43,11 @@ nav, .contact, .profiles, .profiles a, .index-toggle, .section-heading,
 header { padding-block: clamp(28px, 2.5vw, 44px); }
 nav, .profiles, .index-toggle, .footer-links { font-size: 15px; font-weight: 500; }
 nav { gap: clamp(25px, 2.65vw, 45px); }
+nav a:not(.contact) { padding-block: 10px; }
+nav a[aria-current="page"] {
+  text-decoration: underline 3px var(--accent);
+  text-underline-offset: 7px;
+}
 nav a, .profiles a, .footer-links a, .index-toggle, .email { transition: color .2s ease; }
 nav a:hover, .profiles a:hover, .footer-links a:hover, .index-toggle:hover, .email:hover { color: var(--muted); }
 .contact {
@@ -56,7 +61,7 @@ nav a:hover, .profiles a:hover, .footer-links a:hover, .index-toggle:hover, .ema
 }
 .contact:hover { color: white; background: #285a74; }
 .contact svg { width: 16px; height: 16px; stroke-width: 2; }
-.intro {
+.intro, .career {
   display: grid;
   grid-template-columns: 56% 44%;
   align-items: center;
@@ -89,6 +94,12 @@ h1 {
 .profiles { gap: 26px; margin-top: 30px; }
 .profiles a { gap: 8px; padding-block: 5px; }
 .profiles svg { width: 19px; height: 19px; }
+.career { grid-template-columns: 55% 41%; gap: 4%; }
+.career h1 { font-size: min(8.4vw, 132px); }
+.bio p { font-size: clamp(18px, 1.55vw, 24px); letter-spacing: -.03em; line-height: 1.45; color: #485867; }
+.bio a { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding-block: 5px; font-size: 15px; font-weight: 500; }
+.bio a:hover { color: var(--muted); }
+.bio a svg { transform: rotate(90deg); }
 .run-scene {
   position: relative;
   width: 100%;
@@ -128,6 +139,8 @@ h2 {
   letter-spacing: -.048em;
 }
 .section-heading { margin-bottom: 26px; }
+#portfolio { border-top: 1px solid var(--line); padding-top: clamp(42px, 5vw, 84px); }
+#portfolio, #about { padding-bottom: clamp(72px, 8vw, 140px); }
 .index-toggle { gap: 10px; padding-block: 10px; }
 .index-toggle svg { width: 19px; height: 19px; }
 .index-toggle[aria-pressed="true"] svg { transform: rotate(180deg); order: -1; }
@@ -171,7 +184,6 @@ h2 {
   padding-bottom: clamp(64px, 6vw, 110px);
   border-top: 1px solid var(--line);
 }
-#experience { margin-top: clamp(78px, 8vw, 140px); }
 .roles summary {
   display: grid;
   grid-template-columns: 1fr auto 18px;
@@ -206,10 +218,10 @@ h2 {
 .education .role { margin-top: 5px; }
 .award { margin-top: 22px; gap: 8px; }
 .award svg { width: 22px; height: 22px; flex-shrink: 0; }
-#about p { font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -.035em; line-height: 1.45; }
-#about p + p { margin-top: 1em; }
-.snapshots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 58px; }
-.snapshots img { aspect-ratio: 1 / 1.15; border-radius: 7px; }
+.snapshots { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.5vw, 24px); }
+.snapshots img { aspect-ratio: 4 / 5; border-radius: 8px; transition: filter .25s; }
+.snapshots span { display: block; margin-top: 13px; font-size: clamp(15px, 1.25vw, 20px); font-weight: 500; }
+.snapshots a:hover img { filter: brightness(.9); }
 footer { border-top: 1px solid var(--line); padding-block: 68px 40px; }
 .email { width: fit-content; font-size: clamp(24px, 5.8vw, 88px); letter-spacing: -.07em; font-weight: 480; gap: .22em; }
 .email svg { width: .86em; height: .86em; }
@@ -242,6 +254,15 @@ dialog::backdrop { background: rgb(14 14 14 / 50%); backdrop-filter: blur(6px); 
   box-shadow: 0 1px 9px #0001;
 }
 .close:hover { background: #ebeae7; }
+#viewer { width: fit-content; max-width: calc(100% - 32px); }
+#viewer .close { position: absolute; right: 16px; margin: 0; }
+.photo { touch-action: pan-y pinch-zoom; }
+.photo img { width: auto; max-width: 100%; max-height: calc(88dvh - 62px); }
+.photo-controls { display: flex; align-items: center; height: 62px; padding-inline: 20px 10px; font-weight: 500; }
+.photo-controls span { margin-right: auto; }
+.photo-controls button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.photo-controls button:hover { background: #fff0bf; }
+.photo-controls button:first-of-type svg { transform: rotate(180deg); }
 .project-content img { height: clamp(150px, 31vh, 310px); }
 .project-content h2 { margin-bottom: 15px; padding-right: 28px; }
 .project-content .story { padding: clamp(24px, 3vw, 38px); }
@@ -267,7 +288,9 @@ dialog::backdrop { background: rgb(14 14 14 / 50%); backdrop-filter: blur(6px); 
   nav { font-size: 14px; gap: clamp(14px, 4.2vw, 28px); }
   .contact { font-size: 0; width: 37px; height: 37px; padding: 0; gap: 0; justify-content: center; }
   .contact svg { width: 19px; height: 19px; }
-  .intro { grid-template-columns: 1fr; padding-block: 52px 60px; position: relative; }
+  .intro, .career { grid-template-columns: 1fr; padding-block: 52px 60px; }
+  .career { gap: 30px; }
+  .career h1 { font-size: 16vw; }
   h1 { font-size: 16.8vw; margin-top: .26em; margin-bottom: .3em; }
   .intro p { max-width: 21em; font-size: clamp(16px, 5.1vw, 24px); }
   .profiles { margin-top: 20px; font-size: 14px; }
@@ -283,7 +306,9 @@ dialog::backdrop { background: rgb(14 14 14 / 50%); backdrop-filter: blur(6px); 
   .index .discipline, .projects:not(.index) details:not(.feature) .discipline { grid-row: 2; grid-column: 1 / 3; }
   .split { grid-template-columns: 1fr; row-gap: 32px; padding-block: 45px 58px; }
   .year { font-size: 13px; }
-  .snapshots { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .snapshots { grid-template-columns: 1fr 1fr; gap: 25px 14px; }
+  .snapshots span { margin-top: 9px; }
+  #portfolio .section-heading { flex-wrap: wrap; gap: 5px 12px; }
   .roles p, .story p { font-size: 16px; }
   .roles summary, .school { font-size: 18px; }
   .award { font-size: 15px; }

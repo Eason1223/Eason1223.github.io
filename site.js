@@ -1,3 +1,12 @@
+// Keep links to the previous single-page portfolio working.
+function redirectPortfolioLink() {
+  if (['#experience', '#education', '#portfolio', '#projects'].includes(location.hash)) {
+    location.replace('experience.html' + location.hash);
+  }
+}
+redirectPortfolioLink();
+window.addEventListener('hashchange', redirectPortfolioLink);
+
 const clock = document.querySelector('#clock');
 const localTime = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Vancouver',
@@ -11,61 +20,51 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 10000);
 
-const projects = document.querySelector('#projects');
-const items = Array.from(projects.querySelectorAll('details'));
-const toggle = document.querySelector('.index-toggle');
-const workTitle = document.querySelector('#work-title');
-const dialog = document.querySelector('#project');
-const projectContent = dialog.querySelector('.project-content');
+// Photo links still open the original files without JavaScript or dialog support.
+const viewer = document.querySelector('#viewer');
+if (typeof viewer.showModal === 'function') {
+  const photos = [...document.querySelectorAll('.snapshots a')];
+  const frame = viewer.querySelector('.photo');
+  const caption = viewer.querySelector('.photo-controls span');
+  const [previous, next] = viewer.querySelectorAll('.photo-controls button');
+  let current = 0;
 
-function showProjects(showAll) {
-  projects.classList.toggle('index', showAll);
-  toggle.setAttribute('aria-pressed', String(showAll));
-  toggle.querySelector('span').textContent = showAll ? 'Selected work' : 'All projects';
-  workTitle.textContent = showAll ? 'All projects' : 'Selected work';
-  const ordered = showAll ? byYear : items;
-  for (const item of ordered) {
-    item.hidden = !showAll && !item.classList.contains('feature');
-    projects.append(item);
-  }
-}
-
-function showProject(item) {
-  const story = item.querySelector('.story').cloneNode(true);
-  const title = document.createElement('h2');
-  title.id = 'project-title';
-  title.textContent = item.querySelector('.project-name').textContent;
-  story.prepend(title);
-  projectContent.replaceChildren(story);
-  const cover = item.querySelector('img');
-  if (cover) {
-    const image = cover.cloneNode();
+  function showPhoto(index) {
+    current = (index + photos.length) % photos.length;
+    const link = photos[current];
+    const image = link.querySelector('img').cloneNode();
     image.loading = 'eager';
-    projectContent.prepend(image);
+    frame.replaceChildren(image);
+    caption.textContent = link.querySelector('span').textContent;
   }
-  dialog.showModal();
-  dialog.scrollTop = 0;
-}
 
-const projectYear = item => Number(item.querySelector('.year').textContent) || 0;
-const byYear = [...items].sort((a, b) => projectYear(b) - projectYear(a));
-showProjects(false);
-toggle.hidden = false;
-toggle.addEventListener('click', () => showProjects(!projects.classList.contains('index')));
-
-// The summaries also work as native disclosures if dialogs are unavailable.
-if (typeof dialog.showModal === 'function') {
-  for (const item of items) {
-    item.querySelector('summary').setAttribute('aria-haspopup', 'dialog');
-  }
-  projects.addEventListener('click', event => {
-    const summary = event.target.closest('summary');
-    if (!summary) return;
-    event.preventDefault();
-    showProject(summary.parentElement);
+  photos.forEach((link, index) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showPhoto(index);
+      viewer.showModal();
+    });
   });
-  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
+
+  previous.addEventListener('click', () => showPhoto(current - 1));
+  next.addEventListener('click', () => showPhoto(current + 1));
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showPhoto(current - 1);
+    if (event.key === 'ArrowRight') showPhoto(current + 1);
+  });
+  let swipeStart;
+  frame.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch' && event.isPrimary) swipeStart = event.clientX;
+  });
+  frame.addEventListener('pointerup', event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    const distance = event.clientX - swipeStart;
+    if (Math.abs(distance) > 48) showPhoto(current + Math.sign(-distance));
+  });
+  viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
   });
 }
