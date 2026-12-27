@@ -10,13 +10,15 @@
   --muted: #586571;
   --line: #e1dfd6;
   --gutter: clamp(24px, 7.5vw, 132px);
+  --section-space: clamp(104px, min(11.5vw, 18svh), 184px);
+  --heading-gap: clamp(32px, 3vw, 52px);
   --accent: #ffb11b;
   font-family: Geist, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
   letter-spacing: -.025em;
   scroll-behavior: smooth;
-  scroll-padding-top: 35px;
+  scroll-padding-top: clamp(48px, 8svh, 88px);
   -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box; }
@@ -40,7 +42,7 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 nav, .contact, .profiles, .profiles a, .index-toggle, .section-heading,
 .footer-links, .location, .school, .award, .email { display: flex; align-items: center; }
 .section-heading, .school { justify-content: space-between; }
-header { padding-block: clamp(28px, 2.5vw, 44px); }
+header { padding-block: clamp(32px, 2.9vw, 52px); }
 nav, .profiles, .index-toggle, .footer-links { font-size: 15px; font-weight: 500; }
 nav { gap: clamp(25px, 2.65vw, 45px); }
 nav a:not(.contact) { padding-block: 10px; }
@@ -65,9 +67,8 @@ nav a:hover, .profiles a:hover, .footer-links a:hover, .index-toggle:hover, .ema
   display: grid;
   grid-template-columns: 56% 44%;
   align-items: center;
-  padding-block: clamp(50px, 4.5vw, 80px) clamp(80px, 7.7vw, 138px);
+  padding-block: clamp(60px, min(7.5vw, 11svh), 126px) var(--section-space);
 }
-.intro { padding-block: clamp(34px, 3vw, 58px) clamp(44px, 4vw, 76px); }
 .location {
   font-size: 14px;
   letter-spacing: -.012em;
@@ -82,17 +83,17 @@ h1 {
   font-weight: 530;
   line-height: 1;
   letter-spacing: -.068em;
-  margin: .16em 0 .22em -.058em;
+  margin: .23em 0 .28em -.058em;
 }
 .intro p {
   font-size: clamp(21px, 1.87vw, 30px);
   letter-spacing: -.032em;
-  line-height: 1.32;
+  line-height: 1.45;
   color: #485867;
   max-width: 20em;
   text-wrap: balance;
 }
-.profiles { gap: 26px; margin-top: 30px; }
+.profiles { gap: 26px; margin-top: clamp(32px, 2.8vw, 46px); }
 .profiles a { gap: 8px; padding-block: 5px; }
 .profiles svg { width: 19px; height: 19px; }
 .career { grid-template-columns: 55% 41%; gap: 4%; }
@@ -139,16 +140,16 @@ h2 {
   line-height: 1.12;
   letter-spacing: -.048em;
 }
-.section-heading { margin-bottom: 26px; }
-#portfolio { border-top: 1px solid var(--line); padding-top: clamp(42px, 5vw, 84px); }
-#portfolio, #about { padding-bottom: clamp(72px, 8vw, 140px); }
+.section-heading { margin-bottom: var(--heading-gap); }
+#portfolio, .split { border-top: 1px solid var(--line); padding-top: clamp(60px, 6vw, 104px); }
+#portfolio, #about { padding-bottom: var(--section-space); }
 .index-toggle { gap: 10px; padding-block: 10px; }
 .index-toggle svg { width: 19px; height: 19px; }
 .index-toggle[aria-pressed="true"] svg { transform: rotate(180deg); order: -1; }
 .projects:not(.index) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 50px clamp(20px, 2vw, 34px);
+  gap: 68px clamp(20px, 2vw, 34px);
 }
 .feature summary { display: grid; align-items: baseline; grid-template-columns: 1fr auto; }
 .feature img {
@@ -171,7 +172,7 @@ h2 {
   align-items: center;
   grid-template-columns: 1.15fr 1fr auto 22px;
   gap: 24px;
-  padding-block: 23px;
+  padding-block: 28px;
 }
 .index .discipline, .projects:not(.index) details:not(.feature) .discipline { grid-row: auto; margin: 0; }
 .index summary::after, .projects:not(.index) details:not(.feature) summary::after { content: "↗"; font-size: 20px; }
@@ -181,16 +182,14 @@ h2 {
   display: grid;
   grid-template-columns: 34% 1fr;
   column-gap: 5%;
-  padding-top: clamp(42px, 5vw, 84px);
-  padding-bottom: clamp(64px, 6vw, 110px);
-  border-top: 1px solid var(--line);
+  padding-bottom: clamp(80px, 8vw, 144px);
 }
 .roles summary {
   display: grid;
   grid-template-columns: 1fr auto 18px;
   align-items: baseline;
-  gap: 5px 24px;
-  padding-block: 24px;
+  gap: 8px 24px;
+  padding-block: 30px;
 }
 .roles details:first-child summary { padding-top: 3px; }
 .roles details:last-child { border-bottom: 0; }
@@ -233,7 +232,7 @@ h2 {
 .snapshots {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(12px, 1.25vw, 20px);
+  gap: clamp(20px, 2vw, 32px) clamp(12px, 1.25vw, 20px);
 }
 .snapshots a {
   grid-column: span 3;
@@ -262,10 +261,10 @@ h2 {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .snapshots a:hover img { transform: scale(1.035); }
 }
-footer { border-top: 1px solid var(--line); padding-block: 68px 40px; }
+footer { border-top: 1px solid var(--line); padding-block: clamp(72px, 7vw, 116px) clamp(48px, 5vw, 72px); }
 .email { width: fit-content; font-size: clamp(24px, 5.8vw, 88px); letter-spacing: -.07em; font-weight: 480; gap: .22em; }
 .email svg { width: .86em; height: .86em; }
-.footer-links { gap: 28px; margin-top: 64px; }
+.footer-links { gap: 28px; margin-top: clamp(72px, 6vw, 104px); }
 .footer-links a:last-child { margin-left: auto; }
 
 body:has(dialog[open]) { overflow: hidden; }
@@ -321,44 +320,41 @@ dialog::backdrop { background: rgb(14 14 14 / 50%); backdrop-filter: blur(6px); 
 .story a { display: inline-block; padding-block: 8px; margin-top: 14px; font-weight: 550; }
 .story a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 961px) and (max-height: 820px) {
-  header { padding-block: 26px; }
-  .intro { padding-block: 24px 36px; }
   .run-scene { max-width: 470px; }
 }
 @media (max-width: 960px) {
   :root { --gutter: 5vw; }
   .intro p { font-size: 20px; }
-  .intro { padding-block: 44px 58px; }
   .split { grid-template-columns: 30% 1fr; }
   .roles summary { column-gap: 12px; }
 }
 @media (max-width: 720px) {
-  :root { --gutter: max(20px, 6vw); }
-  header { padding-block: 24px; }
+  :root {
+    --gutter: max(20px, 6vw);
+    --section-space: clamp(84px, 12svh, 120px);
+    --heading-gap: 28px;
+  }
   nav { font-size: 14px; gap: clamp(14px, 4.2vw, 28px); }
   .contact { font-size: 0; width: 37px; height: 37px; padding: 0; gap: 0; justify-content: center; }
   .contact svg { width: 19px; height: 19px; }
-  .intro, .career { grid-template-columns: 1fr; }
-  .intro { padding-block: 30px 32px; }
-  .career { gap: 30px; padding-block: 52px 60px; }
+  .intro, .career { grid-template-columns: 1fr; gap: 40px; padding-top: clamp(48px, 7svh, 72px); }
   .career h1 { font-size: 16vw; }
-  h1 { font-size: 16.8vw; margin-top: .26em; margin-bottom: .3em; }
+  h1 { font-size: 16.8vw; margin-top: .34em; margin-bottom: .38em; }
   .intro p { max-width: 21em; font-size: clamp(16px, 5.1vw, 24px); }
-  .profiles { margin-top: 20px; font-size: 14px; }
-  .run-scene { width: min(100%, 390px); margin: 20px auto 0; }
-  .section-heading { margin-bottom: 18px; }
+  .profiles { margin-top: 30px; font-size: 14px; }
+  .run-scene { width: min(100%, 390px); margin-inline: auto; }
   h2 { font-size: 29px; }
   .index-toggle { font-size: 14px; gap: 7px; }
-  .projects:not(.index) { grid-template-columns: 1fr; gap: 36px; }
+  .projects:not(.index) { grid-template-columns: 1fr; gap: 52px; }
   .feature img { margin-bottom: 13px; }
   .project-name { font-size: 20px; }
   .discipline, .role { font-size: 15px; }
   .index summary, .projects:not(.index) details:not(.feature) summary { grid-template-columns: 1fr auto 19px; gap: 4px 12px; }
   .index .discipline, .projects:not(.index) details:not(.feature) .discipline { grid-row: 2; grid-column: 1 / 3; }
-  .split { grid-template-columns: 1fr; row-gap: 32px; padding-block: 45px 58px; }
+  .split { grid-template-columns: 1fr; row-gap: 40px; padding-bottom: 76px; }
   .year { font-size: 13px; }
   .gallery-toggle { font-size: 14px; gap: 7px; }
-  .snapshots { gap: 10px; }
+  .snapshots { gap: 18px 10px; }
   .snapshots a, .snapshots a:nth-child(n+8) { grid-column: span 6; aspect-ratio: 3 / 4; border-radius: 7px; }
   .snapshots .wide, .snapshots a:last-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
   .snapshots span { font-size: 14px; padding: 44px 12px 12px; }
@@ -367,9 +363,9 @@ dialog::backdrop { background: rgb(14 14 14 / 50%); backdrop-filter: blur(6px); 
   .roles p, .story p { font-size: 16px; }
   .roles summary, .school { font-size: 18px; }
   .award { font-size: 15px; }
-  .footer-links { gap: 18px; margin-top: 42px; font-size: 14px; }
+  .footer-links { gap: 18px; margin-top: 56px; font-size: 14px; }
   .email { font-size: 7vw; }
-  footer { padding-block: 48px 26px; }
+  footer { padding-block: 64px 40px; }
 }
 @media (max-width: 380px) {
   nav, .footer-links { font-size: 13px; gap: 12px; }
