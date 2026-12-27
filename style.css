@@ -5,12 +5,12 @@
   font-display: swap;
 }
 :root {
-  --paper: #fafaf8;
-  --ink: #171717;
-  --muted: #666661;
-  --line: #dcdcd7;
+  --paper: #fffdf6;
+  --ink: #142331;
+  --muted: #586571;
+  --line: #e1dfd6;
   --gutter: clamp(24px, 7.5vw, 132px);
-  --accent: #e6592d;
+  --accent: #ffb11b;
   font-family: Geist, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -29,7 +29,7 @@ summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid #2660cb; outline-offset: 6px; }
-::selection { background: #ffd9c7; color: var(--ink); }
+::selection { background: #ffe497; color: var(--ink); }
 img { display: block; width: 100%; height: auto; object-fit: cover; }
 svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .symbols { width: 0; height: 0; position: absolute; }
@@ -37,16 +37,16 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 .skip { position: fixed; top: -150px; background: white; padding: 10px; z-index: 1; }
 .skip:focus { top: 15px; left: 15px; }
 
-header, nav, .contact, .profiles, .profiles a, .index-toggle, .section-heading,
+nav, .contact, .profiles, .profiles a, .index-toggle, .section-heading,
 .footer-links, .location, .school, .award, .email { display: flex; align-items: center; }
-header, .section-heading, .school { justify-content: space-between; }
+.section-heading, .school { justify-content: space-between; }
 header { padding-block: clamp(28px, 2.5vw, 44px); }
-.mark { width: 45px; }
 nav, .profiles, .index-toggle, .footer-links { font-size: 15px; font-weight: 500; }
 nav { gap: clamp(25px, 2.65vw, 45px); }
 nav a, .profiles a, .footer-links a, .index-toggle, .email { transition: color .2s ease; }
 nav a:hover, .profiles a:hover, .footer-links a:hover, .index-toggle:hover, .email:hover { color: var(--muted); }
 .contact {
+  margin-left: auto;
   gap: 12px;
   padding: 12px 20px;
   border-radius: 30px;
@@ -54,7 +54,7 @@ nav a:hover, .profiles a:hover, .footer-links a:hover, .index-toggle:hover, .ema
   color: white;
   transition: background .2s ease;
 }
-.contact:hover { color: white; background: #424240; }
+.contact:hover { color: white; background: #285a74; }
 .contact svg { width: 16px; height: 16px; stroke-width: 2; }
 .intro {
   display: grid;
@@ -82,7 +82,7 @@ h1 {
   font-size: clamp(21px, 1.87vw, 30px);
   letter-spacing: -.032em;
   line-height: 1.32;
-  color: #585854;
+  color: #485867;
   max-width: 20em;
   text-wrap: balance;
 }
@@ -113,7 +113,7 @@ h1 {
   color: var(--muted);
   transition: background .2s, opacity .2s;
 }
-.run-scene button:hover { background: #ebebe8; color: var(--ink); }
+.run-scene button:hover { background: #fff0bf; color: var(--ink); }
 .run-scene .pause { stroke-width: 2.5; }
 .run-scene .play { fill: currentColor; stroke: none; }
 .run-scene button:not(.paused) .play, .run-scene .paused .pause { display: none; }
@@ -193,7 +193,7 @@ h2 {
 .roles [open] summary::after { content: "−"; }
 .roles .role { grid-column: 1 / 3; }
 .roles p, .story p {
-  color: #4f4f4c;
+  color: #435261;
   line-height: 1.6;
   margin-bottom: 16px;
   max-width: 62ch;
@@ -263,7 +263,6 @@ dialog::backdrop { background: rgb(14 14 14 / 50%); backdrop-filter: blur(6px); 
 }
 @media (max-width: 720px) {
   :root { --gutter: max(20px, 6vw); }
-  .mark { width: 36px; }
   header { padding-block: 24px; }
   nav { font-size: 14px; gap: clamp(14px, 4.2vw, 28px); }
   .contact { font-size: 0; width: 37px; height: 37px; padding: 0; gap: 0; justify-content: center; }
@@ -295,7 +294,6 @@ dialog::backdrop { background: rgb(14 14 14 / 50%); backdrop-filter: blur(6px); 
 @media (max-width: 380px) {
   nav, .footer-links { font-size: 13px; gap: 12px; }
   .roles summary { gap: 6px; }
-  .mark { width: 30px; }
   .index-toggle { font-size: 13px; }
   h2 { font-size: 26px; }
 }
