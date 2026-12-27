@@ -44,6 +44,7 @@ function showProject(item) {
   const cover = item.querySelector('img');
   if (cover) {
     const image = cover.cloneNode();
+    if (cover.dataset.detailSrc) image.src = cover.dataset.detailSrc;
     image.loading = 'eager';
     projectContent.prepend(image);
   }

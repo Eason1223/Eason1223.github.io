@@ -404,6 +404,16 @@ dialog::backdrop { background: rgb(14 14 14 / 50%); backdrop-filter: blur(6px); 
 .project-content img { height: clamp(150px, 31vh, 310px); }
 .feature img.team { aspect-ratio: 3 / 2; }
 .project-content img.team { height: auto; }
+.project-content img.divebuddy { height: auto; aspect-ratio: 980 / 1140; }
+#project:has(.divebuddy) { width: min(490px, 100% - 32px); }
+@media (min-width: 900px) {
+  #project:has(.divebuddy) { width: min(1040px, 100% - 64px); }
+  .project-content:has(.divebuddy) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
 .project-content h2 { margin-bottom: 15px; padding-right: 28px; }
 .project-content .story { padding: clamp(24px, 3vw, 38px); }
 .project-content .story:first-child { padding-top: 68px; }
