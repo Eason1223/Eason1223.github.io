@@ -48,8 +48,9 @@ nav { gap: clamp(25px, 2.65vw, 45px); }
 nav a:not(.contact) { position: relative; padding-block: 10px; }
 .nav-line {
   position: absolute;
-  inset: auto 0 5px;
-  height: 3px;
+  inset: auto 0 4px;
+  height: 4px;
+  border-radius: 999px;
   background: var(--accent);
 }
 /* Match just the underline across pages, leaving the rest of the layout still. */
@@ -58,8 +59,11 @@ nav a:not(.contact) { position: relative; padding-block: 10px; }
   :root { view-transition-name: none; }
   .nav-line { view-transition-name: nav-line; }
   ::view-transition-group(nav-line) {
-    animation-duration: 360ms;
-    animation-timing-function: cubic-bezier(.22, .8, .25, 1);
+    border-radius: 999px;
+    overflow: clip;
+    background: var(--accent);
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
   }
 }
 nav a, .profiles a, .footer-links a, .index-toggle, .email { transition: color .2s ease; }
