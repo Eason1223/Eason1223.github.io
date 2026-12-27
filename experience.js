@@ -1,3 +1,20 @@
+const roles = Array.from(document.querySelectorAll('#work-entries details'));
+const rolesToggle = document.querySelector('.roles-toggle');
+
+function syncRolesToggle() {
+  const expanded = roles.every(role => role.open);
+  rolesToggle.setAttribute('aria-expanded', String(expanded));
+  rolesToggle.querySelector('span').textContent = expanded ? 'Collapse all' : 'Expand all';
+}
+
+for (const role of roles) role.addEventListener('toggle', syncRolesToggle);
+rolesToggle.addEventListener('click', () => {
+  const expand = !roles.every(role => role.open);
+  for (const role of roles) role.open = expand;
+});
+syncRolesToggle();
+rolesToggle.hidden = false;
+
 const projects = document.querySelector('#projects');
 const items = Array.from(projects.querySelectorAll('details'));
 const toggle = document.querySelector('.index-toggle');

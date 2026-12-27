@@ -7,8 +7,8 @@
   <meta name="description" content="Eason Feng’s work history, education, honors, and projects in software development, computer vision and embedded systems.">
   <title>Experience — Eason Feng</title>
   <link rel="icon" href="assets/sun.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="experience.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="experience.js?v=2" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -50,30 +50,66 @@
     <section id="experience" class="split" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Work history</h2>
       <div class="roles">
-        <details>
-          <summary><span>Guangdong Yingxiong Sports</span><span class="year">2026 — Now</span><span class="role">Business Development Manager</span></summary>
-          <p>I turn requests from diving facilities into equipment specifications and quotations, then coordinate delivery with manufacturers. I also built and launched the company’s bilingual website.</p>
-        </details>
-        <details>
-          <summary><span>The Omelette Production</span><span class="year">2026</span><span class="role">Freelance Full Stack Developer</span></summary>
-          <p>I built the studio’s client gallery and publishing tools for WeChat. I split the admin dashboard into six modules and added server-side permission checks across 27 API actions.</p>
-        </details>
-        <details>
-          <summary><span>Independent tutor</span><span class="year">2026 — Now</span><span class="role">Math, physics &amp; programming</span></summary>
-          <p>I write bilingual practice problems and worked examples around the mistakes I see in students’ assignments.</p>
-        </details>
-        <details>
-          <summary><span>NTT Network Innovation Laboratories</span><span class="year">2024 — 2025</span><span class="role">Wireless Communications Research Intern</span></summary>
-          <p>In Yokosuka, Japan, I automated MATLAB simulations of circular Airy beams for sub-terahertz wireless links. I helped test 3D-printed lenses to see how closely their beam patterns matched our predictions.</p>
-        </details>
-        <details>
-          <summary><span>Copperleaf Technologies</span><span class="year">2023</span><span class="role">DevOps Engineer Co-op</span></summary>
-          <p>I built Angular tools to manage release files in Amazon S3, added package version lookup, and automated release change lists with the Azure DevOps API.</p>
-        </details>
-        <details>
-          <summary><span>Simon Fraser University</span><span class="year">2022</span><span class="role">Data Quality Assurance</span></summary>
-          <p>I worked with clinical experts to review medical images and correct anatomical labels before the images were used to train machine learning models.</p>
-        </details>
+        <div class="roles-toolbar">
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M15 3 9 21"/></svg>
+            work-history.ini
+          </span>
+          <button type="button" class="roles-toggle" aria-controls="work-entries" hidden>
+            <span>Expand all</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8 5-5 5 5"/><path d="m7 16 5 5 5-5"/></svg>
+          </button>
+        </div>
+        <div id="work-entries">
+          <details>
+            <summary>
+              <span class="company">Guangdong Yingxiong Sports</span>
+              <span class="year">2026 — Now</span>
+              <span class="role">Business Development Manager</span>
+            </summary>
+            <p>I turn requests from diving facilities into equipment specifications and quotations, then coordinate delivery with manufacturers. I also built and launched the company’s bilingual website.</p>
+          </details>
+          <details>
+            <summary>
+              <span class="company">The Omelette Production</span>
+              <span class="year">2026</span>
+              <span class="role">Freelance Full Stack Developer</span>
+            </summary>
+            <p>I built the studio’s client gallery and publishing tools for WeChat. I split the admin dashboard into six modules and added server-side permission checks across 27 API actions.</p>
+          </details>
+          <details>
+            <summary>
+              <span class="company">Independent tutor</span>
+              <span class="year">2026 — Now</span>
+              <span class="role">Math, physics &amp; programming</span>
+            </summary>
+            <p>I write bilingual practice problems and worked examples around the mistakes I see in students’ assignments.</p>
+          </details>
+          <details>
+            <summary>
+              <span class="company">NTT Network Innovation Laboratories</span>
+              <span class="year">2024 — 2025</span>
+              <span class="role">Wireless Communications Research Intern</span>
+            </summary>
+            <p>In Yokosuka, Japan, I automated MATLAB simulations of circular Airy beams for sub-terahertz wireless links. I helped test 3D-printed lenses to see how closely their beam patterns matched our predictions.</p>
+          </details>
+          <details>
+            <summary>
+              <span class="company">Copperleaf Technologies</span>
+              <span class="year">2023</span>
+              <span class="role">DevOps Engineer Co-op</span>
+            </summary>
+            <p>I built Angular tools to manage release files in Amazon S3, added package version lookup, and automated release change lists with the Azure DevOps API.</p>
+          </details>
+          <details>
+            <summary>
+              <span class="company">Simon Fraser University</span>
+              <span class="year">2022</span>
+              <span class="role">Data Quality Assurance</span>
+            </summary>
+            <p>I worked with clinical experts to review medical images and correct anatomical labels before the images were used to train machine learning models.</p>
+          </details>
+        </div>
       </div>
     </section>
     <section id="education" class="split education" aria-labelledby="education-heading">
