@@ -59,23 +59,56 @@
     </section>
 
     <section id="about" aria-labelledby="photo-heading">
-      <h2 class="section-heading" id="photo-heading">From my camera roll</h2>
+      <div class="section-heading">
+        <h2 id="photo-heading">Camera roll</h2>
+        <button class="gallery-toggle" type="button" hidden aria-controls="journal" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="grid-icon" d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/>
+            <path class="less-icon" d="M4 16l8-8 8 8"/>
+          </svg>
+          <span>View all</span>
+        </button>
+      </div>
       <div class="snapshots" id="journal">
-        <a href="assets/img/square.jpg">
-          <img src="assets/img/square.jpg" alt="Eason sipping from a yellow mug by the window" width="1035" height="1035" loading="lazy">
-          <span>Window seat</span>
+        <a href="assets/photos/above-the-trees.webp">
+          <img src="assets/photos/above-the-trees-small.webp" width="480" height="640" alt="A snowboarder in a red jacket overlooking a valley of fresh snow" loading="lazy" decoding="async">
+          <span>Above the trees</span>
         </a>
-        <a href="assets/img/blog-post-1.jpg">
-          <img src="assets/img/blog-post-1.jpg" alt="Snowboarding on a misty mountain" width="1200" height="1600" loading="lazy">
-          <span>Snow day</span>
+        <a href="assets/photos/maples.webp">
+          <img src="assets/photos/maples-small.webp" width="427" height="640" alt="A sunlit pagoda framed by red maple leaves" loading="lazy" decoding="async">
+          <span>Autumn in Japan</span>
         </a>
-        <a href="assets/img/blog-post-2.jpg">
-          <img src="assets/img/blog-post-2.jpg" alt="Palm trees silhouetted against the sunset" width="1200" height="1600" loading="lazy">
-          <span>Last light</span>
+        <a href="assets/photos/waterfront.webp" class="wide">
+          <img src="assets/photos/waterfront-small.webp" width="960" height="720" alt="People along the seawall as pink clouds gather above the mountains" loading="lazy" decoding="async">
+          <span>By the water</span>
         </a>
-        <a href="assets/img/blog-post-3.jpg">
-          <img src="assets/img/blog-post-3.jpg" alt="A bowl of ramen with soft-boiled eggs" width="1200" height="1600" loading="lazy">
-          <span>Ramen break</span>
+        <a href="assets/photos/fuji.webp">
+          <img src="assets/photos/fuji-small.webp" width="426" height="640" alt="A swan and ducks on the lake below Mount Fuji" loading="lazy" decoding="async">
+          <span>Fuji from the lake</span>
+        </a>
+        <a href="assets/photos/lookout.webp">
+          <img src="assets/photos/lookout-small.webp" width="480" height="640" alt="Four friends on a hilltop above a blue bay dotted with islands" loading="lazy" decoding="async">
+          <span>Four at the lookout</span>
+        </a>
+        <a href="assets/photos/blue-hour.webp">
+          <img src="assets/photos/blue-hour-small.webp" width="480" height="640" alt="A silhouette against the last strip of golden light over the coast" loading="lazy" decoding="async">
+          <span>Blue hour</span>
+        </a>
+        <a href="assets/photos/blossoms.webp">
+          <img src="assets/photos/blossoms-small.webp" width="480" height="640" alt="Pale blossoms forming a canopy over a street in Japan" loading="lazy" decoding="async">
+          <span>Cherry blossom season</span>
+        </a>
+        <a href="assets/photos/winter.webp">
+          <img src="assets/photos/winter-small.webp" width="480" height="640" alt="An unbroken field of snow below forested mountains" loading="lazy" decoding="async">
+          <span>Deep winter</span>
+        </a>
+        <a href="assets/photos/preparing.webp">
+          <img src="assets/photos/preparing-small.webp" width="480" height="640" alt="A sign reading “Getting ready” suspended above a canal at night" loading="lazy" decoding="async">
+          <span lang="ja">準備中</span>
+        </a>
+        <a href="assets/photos/parked.webp">
+          <img src="assets/photos/parked-small.webp" width="480" height="640" alt="Black and yellow sports cars parked side by side at sunset" loading="lazy" decoding="async">
+          <span>Parked at dusk</span>
         </a>
       </div>
     </section>
@@ -93,7 +126,7 @@
     <button class="close" aria-label="Close photo" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     <div class="photo"></div>
     <div class="photo-controls">
-      <span aria-live="polite"></span>
+      <div aria-live="polite" aria-atomic="true"><span></span><small></small></div>
       <button type="button" aria-label="Previous photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       <button type="button" aria-label="Next photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>

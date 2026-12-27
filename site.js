@@ -20,22 +20,53 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 10000);
 
-// Photo links still open the original files without JavaScript or dialog support.
+// With scripts disabled the entire gallery is visible and each photo is a link.
+const photos = [...document.querySelectorAll('.snapshots a')];
+const galleryToggle = document.querySelector('.gallery-toggle');
+const featuredCount = 3;
+
+function expandGallery(expand) {
+  galleryToggle.setAttribute('aria-expanded', String(expand));
+  galleryToggle.querySelector('span').textContent = expand ? 'Show less' : `View all ${photos.length}`;
+  for (const link of photos.slice(featuredCount)) link.hidden = !expand;
+}
+
+if (photos.length > featuredCount) {
+  expandGallery(false);
+  galleryToggle.hidden = false;
+  galleryToggle.addEventListener('click', () => {
+    const expanding = galleryToggle.getAttribute('aria-expanded') === 'false';
+    expandGallery(expanding);
+    if (expanding) document.querySelector('#about').scrollIntoView();
+  });
+}
+
 const viewer = document.querySelector('#viewer');
 if (typeof viewer.showModal === 'function') {
-  const photos = [...document.querySelectorAll('.snapshots a')];
   const frame = viewer.querySelector('.photo');
   const caption = viewer.querySelector('.photo-controls span');
+  const count = viewer.querySelector('.photo-controls small');
   const [previous, next] = viewer.querySelectorAll('.photo-controls button');
   let current = 0;
 
   function showPhoto(index) {
     current = (index + photos.length) % photos.length;
     const link = photos[current];
-    const image = link.querySelector('img').cloneNode();
-    image.loading = 'eager';
-    frame.replaceChildren(image);
-    caption.textContent = link.querySelector('span').textContent;
+    const preview = link.querySelector('img').cloneNode();
+    preview.loading = 'eager';
+    frame.replaceChildren(preview);
+    const title = link.querySelector('span');
+    caption.lang = title.lang || document.documentElement.lang;
+    caption.textContent = title.textContent;
+    count.textContent = `${current + 1} / ${photos.length}`;
+
+    // Keep the thumbnail on screen while the full photo loads, even on a slow connection.
+    const full = new Image();
+    full.alt = preview.alt;
+    full.src = link.href;
+    full.decode().then(() => preview.replaceWith(full)).catch(() => {
+      // The preview remains usable if the larger file fails to load.
+    });
   }
 
   photos.forEach((link, index) => {
@@ -64,7 +95,8 @@ if (typeof viewer.showModal === 'function') {
     if (Math.abs(distance) > 48) showPhoto(current + Math.sign(-distance));
   });
   viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => frame.replaceChildren());
   viewer.addEventListener('click', event => {
-    if (event.target === viewer) viewer.close();
+    if (event.target === viewer || event.target === frame) viewer.close();
   });
 }
