@@ -420,6 +420,17 @@ dialog::backdrop { background: rgb(14 14 14 / 50%); backdrop-filter: blur(6px); 
 .story p.tools { font-size: 14px; color: var(--muted); padding-top: 14px; margin: 24px 0 0; border-top: 1px solid var(--line); }
 .story a { display: inline-block; padding-block: 8px; margin-top: 14px; font-weight: 550; }
 .story a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.repo-links { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 14px; }
+.repo-links a { margin-top: 0; }
+.story .repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+}
+.repo svg:last-child { width: 15px; height: 15px; }
+.story .repo:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 @media (min-width: 961px) and (max-height: 820px) {
   .run-scene { max-width: 470px; }
 }
