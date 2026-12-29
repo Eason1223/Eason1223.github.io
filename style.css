@@ -53,19 +53,6 @@ nav a:not(.contact) { position: relative; padding-block: 10px; }
   border-radius: 999px;
   background: var(--accent);
 }
-/* Match just the underline across pages, leaving the rest of the layout still. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  :root { view-transition-name: none; }
-  .nav-line { view-transition-name: nav-line; }
-  ::view-transition-group(nav-line) {
-    border-radius: 999px;
-    overflow: clip;
-    background: var(--accent);
-    animation-duration: 420ms;
-    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
-  }
-}
 nav a, .profiles a, .footer-links a, .index-toggle, .email { transition: color .2s ease; }
 nav a:hover, .profiles a:hover, .footer-links a:hover, .index-toggle:hover, .email:hover { color: var(--muted); }
 .contact {
