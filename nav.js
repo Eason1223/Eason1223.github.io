@@ -4,11 +4,13 @@
   const line = current.querySelector('.nav-line');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = 420;
-  const key = 'nav-slide:';
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const key = 'nav-played:';
   let slide;
+  let leaving = false;
 
   function move(from, to, elapsed = 0) {
-    if (reduced.matches || !line.animate || elapsed < 0 || elapsed >= duration) return;
+    if (reduced.matches || !line.animate || !Number.isFinite(elapsed) || elapsed >= duration) return;
     const origin = current.getBoundingClientRect().left;
     const frames = [from, to].map(link => {
       const { left, width } = link.getBoundingClientRect();
@@ -25,32 +27,47 @@
   other.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
         event.shiftKey || event.altKey || reduced.matches) return;
+    leaving = true;
     move(current, other);
-    try {
-      sessionStorage.setItem(key + other.pathname, String(Date.now()));
-    } catch {
-      // Navigation still works when storage is disabled.
-    }
   });
 
-  // Consume the click once. A slow navigation may have already finished the slide.
-  function elapsedSinceClick() {
-    const arrival = key + location.pathname;
-    try {
-      const start = sessionStorage.getItem(arrival);
-      if (!start) return duration;
-      sessionStorage.removeItem(arrival);
-      return Date.now() - Number(start);
-    } catch {
-      const navigation = performance.getEntriesByType('navigation')[0];
-      if (navigation?.type === 'navigate' && document.referrer.startsWith(location.origin + '/')) {
-        return performance.now();
+  // Transfer only the animation time played before the old page disappeared.
+  // Fetching styles and scripts on the new page must not use up the slide.
+  window.addEventListener('pagehide', () => {
+    if (leaving) {
+      try {
+        sessionStorage.setItem(key + other.pathname, String(slide?.currentTime ?? 0));
+      } catch {
+        // The destination can still recognize the previous page by its URL.
       }
-      return duration;
+      leaving = false;
     }
-  }
-  move(other, current, elapsedSinceClick());
+    slide?.cancel();
+  });
 
-  // Discard the departing position before the browser caches this page for Back.
-  window.addEventListener('pagehide', () => slide?.cancel());
+  function playedTime() {
+    const arrival = key + location.pathname;
+    let fallback = 0;
+    try {
+      const saved = sessionStorage.getItem(arrival);
+      if (saved !== null) {
+        sessionStorage.removeItem(arrival);
+        // Let a fast page swap cover the gentle start, never the whole slide.
+        return Math.max(Number(saved), Math.min(performance.now(), 50));
+      }
+    } catch {
+      // Without storage, estimate how long the previous page was still visible.
+      fallback = navigation?.responseStart ?? 0;
+    }
+
+    // An older cached homepage has no handoff. Treat / and /index.html alike.
+    if (!document.referrer) return null;
+    const previous = new URL(document.referrer);
+    if (previous.origin !== location.origin) return null;
+    return previous.pathname.replace(/\/$/, '/index.html') === other.pathname ? fallback : null;
+  }
+
+  if (!navigation || navigation.type === 'navigate') {
+    move(other, current, playedTime());
+  }
 })();
